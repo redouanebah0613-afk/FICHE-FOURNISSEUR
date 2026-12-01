@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fiche fournisseur – MAROC CLEAN 2D</title>
+<style>
+:root{--bg:#eef2f5;--card:#fff;--ink:#14232e;--mut:#5d6e7a;--line:#d6dee4;--navy:#1d3b53;--on:#fff;--c1:#a6322f;--c2:#b8720f;--c3:#23729f;--hov:#f5f8fa;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10181e;--card:#18232b;--ink:#e8eef2;--mut:#93a4af;--line:#2b3a45;--navy:#6fa6cf;--on:#0c1419;--c1:#e5807c;--c2:#e2a44e;--c3:#62b0dd;--hov:#1d2a33}}
+:root[data-theme="dark"]{--bg:#10181e;--card:#18232b;--ink:#e8eef2;--mut:#93a4af;--line:#2b3a45;--navy:#6fa6cf;--on:#0c1419;--c1:#e5807c;--c2:#e2a44e;--c3:#62b0dd;--hov:#1d2a33}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+h1{margin:0;font-size:26px;letter-spacing:-.01em}
+h1 small{display:block;font-size:14px;font-weight:500;color:var(--mut);margin-top:2px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut);font-weight:600}
+input,select,button{font:inherit;color:var(--ink)}
+input,select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-width:0;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+.btn{background:var(--navy);color:var(--on);border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--k);border-radius:12px;padding:14px 16px}
+.tile b{display:block;font-size:30px;line-height:1.1;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.tile span{color:var(--mut);font-size:13px}
+.tile .n{color:var(--ink);font-weight:700;font-size:15px}
+.tot{background:var(--navy);color:var(--on);--k:var(--navy);border-left-color:var(--navy)}
+.tot span{color:inherit;opacity:.8}
+.tot .n{color:inherit}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:hover{background:var(--hov)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--k)}
+tfoot td{font-weight:800;border-bottom:0;border-top:2px solid var(--ink)}
+.x{background:none;border:1px solid var(--line);border-radius:6px;padding:4px 9px;cursor:pointer;color:var(--mut)}
+.x.s{background:var(--c1);color:var(--on);border-color:var(--c1)}
+.empty{padding:28px 8px;text-align:center;color:var(--mut)}
+.note{color:var(--mut);font-size:13px;margin:0}
+details.card summary{cursor:pointer;font-weight:700}
+.ac{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:12px}
+.ac label{flex:1 1 180px}
+.rec{min-width:0}.rec td.h{font-weight:700;background:var(--hov)}
+@media print{body{background:#fff;color:#000}.noprint{display:none!important}.card,.tile{border-color:#999}.tot{background:#fff;color:#000;border-left-color:#000}.x{display:none}}
+</style></head><body><div class="w">
+<header>
+ <h1>Fiche fournisseur<small>MAROC CLEAN 2D · بطاقة المورد – الدخول الشهري للسلع</small></h1>
+ <div class="ctl noprint">
+  <label>Mois<input type="month" id="m"></label>
+  <label>Jour<input type="date" id="j"></label>
+  <button class="btn g" id="cj">Tout le mois</button>
+  <label>Fournisseur<select id="f"></select></label>
+  <button class="btn g" id="pr">Imprimer</button>
+ </div>
+</header>
+
+<details class="card noprint" id="dc"><summary>+ Ajouter une catégorie (poulet, poisson, œufs…)</summary>
+ <div class="ac"><label>Nom de la catégorie<input id="cn" placeholder="Ex. Poulet"></label><label>Unité<select id="cu"><option>kg</option><option>L</option><option>unité</option></select></label><button class="btn" type="button" id="ab">Ajouter la catégorie</button></div></details>
+
+<form class="card form noprint" id="fm" onsubmit="return false">
+ <label>Date d’entrée<input type="date" id="d" required></label>
+ <label>Fournisseur<input id="s" list="sl" placeholder="Nom du fournisseur" required><datalist id="sl"></datalist></label>
+ <label>Catégorie<select id="c"></select></label>
+ <label>Produit<input id="p" list="pl" required><datalist id="pl"></datalist></label>
+ <label>N° bon de livraison<input id="b" placeholder="BL 0123"></label>
+ <label>Quantité<input type="number" id="q" min="0" step="0.01" inputmode="decimal" required></label>
+ <label>Unité<select id="u"><option>kg</option><option>L</option><option>unité</option></select></label>
+ <label>Prix unitaire (DH)<input type="number" id="pu" min="0" step="0.01" inputmode="decimal"></label>
+ <button class="btn" id="add">Ajouter l’entrée</button>
+</form>
+
+<section class="tiles" id="tl"></section>
+
+<div class="card"><b id="rt"></b><div class="tw"><table class="rec"><thead><tr><th>Catégorie / Fournisseur</th><th class="r">Quantité reçue</th><th class="r">Montant</th></tr></thead><tbody id="rb"></tbody></table></div></div>
+
+<div class="card">
+ <div class="tw"><table>
+  <thead><tr><th>Date</th><th>Fournisseur</th><th>Catégorie</th><th>Produit</th><th>BL</th><th class="r">Quantité</th><th class="r">Prix unit.</th><th class="r">Montant</th><th class="noprint"></th></tr></thead>
+  <tbody id="tb"></tbody><tfoot id="tf"></tfoot>
+ </table></div>
+</div>
+<p class="note noprint">Les données sont enregistrées dans ce navigateur, sur cet appareil.</p>
+</div>
+<script>
+const C={boeuf:{fr:"Viande de bœuf",ar:"لحم البقر",u:"kg",k:"--c1",p:["Viande de bœuf"]},
+hache:{fr:"Viande hachée",ar:"اللحم المفروم",u:"kg",k:"--c2",p:["Viande hachée"]},
+lait:{fr:"Produits laitiers",ar:"الألبان",u:"L",k:"--c3",p:["Lait","Yaourt","Fromage","Beurre","Lben"]}};
+let S={sups:[],rows:[]};
+try{const r=localStorage.getItem("ff_v1");if(r)S=JSON.parse(r)}catch(e){}
+S.cats=S.cats||[];let A={};
+const build=()=>{A={...C};S.cats.forEach((c,i)=>{A[c.id]={fr:c.n,ar:"",u:c.u,k:`hsl(${(i*67+140)%360} 50% 46%)`,p:[]}})};
+const col=v=>v.k[0]==="-"?`var(${v.k})`:v.k,nm=v=>v.fr+(v.ar?" · "+v.ar:"");build();
+const save=()=>{try{localStorage.setItem("ff_v1",JSON.stringify(S))}catch(e){}};
+const $=i=>document.getElementById(i);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf=new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2});
+const t=new Date(),pad=n=>String(n).padStart(2,"0");
+const today=t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate());
+$("m").value=today.slice(0,7);$("d").value=today;
+function cats(keep){$("c").innerHTML=Object.entries(A).map(([k,v])=>`<option value="${k}">${v.fr}${v.ar?" – "+v.ar:""}</option>`).join("");if(keep&&A[keep])$("c").value=keep}
+function cat(){const k=$("c").value,c=A[k];$("u").value=c.u;const l=[...new Set([...c.p,...S.rows.filter(r=>r.c===k).map(r=>r.p)])];$("pl").innerHTML=l.map(x=>`<option value="${esc(x)}">`).join("");$("p").value=l[0]||""}
+$("c").onchange=cat;cats();cat();
+function sups(){const l=[...new Set(S.sups)].sort((a,b)=>a.localeCompare(b));const cur=$("f").value;
+$("sl").innerHTML=l.map(x=>`<option value="${esc(x)}">`).join("");
+$("f").innerHTML='<option value="">Tous les fournisseurs</option>'+l.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
+$("f").value=l.includes(cur)?cur:""}
+function render(){
+ const m=$("m").value,f=$("f").value,j=$("j").value;
+ const R=S.rows.filter(r=>(j?r.d===j:r.d.slice(0,7)===m)&&(!f||r.s===f)).sort((a,b)=>a.d.localeCompare(b.d)||a.id-b.id);
+ let all=0;
+ $("tl").innerHTML=Object.entries(A).map(([k,v])=>{
+  const L=R.filter(r=>r.c===k),q=L.reduce((a,r)=>a+r.q,0),a=L.reduce((a,r)=>a+r.q*r.pu,0);all+=a;
+  return `<div class="tile" style="--k:${col(v)}"><span class="n">${nm(v)}</span><b>${nf.format(q)} ${v.u}</b><span>${nf.format(a)} DH · ${L.length} entrée${L.length>1?"s":""}</span></div>`}).join("")
+  +`<div class="tile tot"><span class="n">Total ${j?"du jour":"du mois"}</span><b>${nf.format(all)} DH</b><span>${R.length} entrée${R.length>1?"s":""}${f?" · "+esc(f):""}</span></div>`;
+ $("tb").innerHTML=R.length?R.map(r=>{const v=A[r.c];return `<tr><td>${r.d.slice(8)}/${r.d.slice(5,7)}</td><td>${esc(r.s)}</td><td><span class="dot" style="--k:${col(v)}"></span>${v.fr}</td><td>${esc(r.p)}</td><td>${esc(r.b||"–")}</td><td class="r">${nf.format(r.q)} ${esc(r.u)}</td><td class="r">${r.pu?nf.format(r.pu):"–"}</td><td class="r">${nf.format(r.q*r.pu)} DH</td><td class="noprint"><button class="x" data-id="${r.id}">Supprimer</button></td></tr>`}).join("")
+  :'<tr><td colspan="9" class="empty">Aucune entrée pour ce mois. Ajoutez la première livraison dans le formulaire ci-dessus.</td></tr>';
+ $("tf").innerHTML=R.length?`<tr><td colspan="7">Total</td><td class="r">${nf.format(all)} DH</td><td class="noprint"></td></tr>`:"";
+ rec(R,j);
+}
+function rec(R,j){
+ $("rt").textContent="Récapitulatif "+(j?"du "+j.slice(8)+"/"+j.slice(5,7)+"/"+j.slice(0,4):"du mois")+" par catégorie et fournisseur";
+ let h="";
+ Object.entries(A).forEach(([k,v])=>{const L=R.filter(r=>r.c===k);if(!L.length)return;
+  h+=`<tr><td class="h" colspan="3"><span class="dot" style="--k:${col(v)}"></span>${esc(nm(v))}</td></tr>`;
+  const g={};L.forEach(r=>{const z=r.s+"|"+r.u;g[z]=g[z]||{s:r.s,u:r.u,q:0,a:0};g[z].q+=r.q;g[z].a+=r.q*r.pu});
+  Object.values(g).forEach(x=>{h+=`<tr><td>${esc(x.s)}</td><td class="r">${nf.format(x.q)} ${esc(x.u)}</td><td class="r">${nf.format(x.a)} DH</td></tr>`})});
+ $("rb").innerHTML=h||'<tr><td colspan="3" class="empty">Rien n’est entré sur cette période.</td></tr>'}
+$("add").onclick=()=>{
+ const fm=$("fm");if(!fm.reportValidity())return;
+ const s=$("s").value.trim();if(!s)return;
+ if(!S.sups.includes(s))S.sups.push(s);
+ S.rows.push({id:Date.now(),d:$("d").value,s,c:$("c").value,p:$("p").value.trim(),b:$("b").value.trim(),q:+$("q").value,u:$("u").value,pu:+$("pu").value||0});
+ save();$("m").value=$("d").value.slice(0,7);if($("j").value)$("j").value=$("d").value;sups();render();$("q").value="";$("b").value="";$("pu").value="";$("q").focus()};
+$("tb").onclick=e=>{const b=e.target.closest(".x");if(!b)return;
+ if(b.classList.contains("s")){S.rows=S.rows.filter(r=>r.id!=b.dataset.id);save();render()}
+ else{b.classList.add("s");b.textContent="Confirmer";setTimeout(()=>{b.classList.remove("s");b.textContent="Supprimer"},3000)}};
+$("m").onchange=()=>{$("j").value="";render()};$("f").onchange=render;
+$("j").onchange=()=>{if($("j").value)$("m").value=$("j").value.slice(0,7);render()};
+$("cj").onclick=()=>{$("j").value="";render()};
+$("pr").onclick=()=>{try{window.print()}catch(e){}};
+$("ab").onclick=()=>{const n=$("cn").value.trim();if(!n)return;
+ let id=Object.keys(A).find(k=>A[k].fr.toLowerCase()===n.toLowerCase());
+ if(!id){id="x"+Date.now();S.cats.push({id,n,u:$("cu").value});save();build()}
+ cats(id);cat();$("cn").value="";$("dc").open=false;render();$("p").focus()};
+sups();render();
+</script></body></html>
